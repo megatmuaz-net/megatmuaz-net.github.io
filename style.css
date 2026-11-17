@@ -77,17 +77,6 @@ body::before {
     color: #ffffff;
 }
 
-.sub {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin: 14px 0 0 20px;
-}
-
-.sub a {
-    font-size: 14px;
-}
-
 .badge {
     width: 140px;
     height: 140px;
@@ -507,6 +496,81 @@ body::before {
     }
 }
 
+.project-select {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 32px;
+    width: 100%;
+    max-width: 960px;
+    text-align: left;
+    align-items: start;
+}
+
+.project-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.project-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px 20px;
+    text-align: left;
+    font-family: inherit;
+    color: #ffffff;
+    background-color: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.project-item:hover {
+    transform: translateX(6px);
+    border-color: #8b7dff;
+}
+
+.project-item.active {
+    background: linear-gradient(90deg, rgba(58, 63, 158, 0.6), rgba(107, 63, 160, 0.6));
+    border-color: #8b7dff;
+    box-shadow: 0 0 20px rgba(139, 125, 255, 0.35);
+}
+
+.project-item .tag {
+    margin-bottom: 0;
+}
+
+.item-title {
+    font-family: "Archivo Black", sans-serif;
+    font-size: 16px;
+}
+
+.project-detail {
+    max-width: none;
+    animation: slideIn 0.3s ease-out;
+}
+
+.project-detail h3 {
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+    margin: 22px 0 6px;
+}
+
+.project-detail p {
+    line-height: 1.6;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+}
+
 @media (max-width: 800px) {
     .screen {
         grid-template-columns: 1fr;
@@ -536,7 +600,6 @@ body::before {
         letter-spacing: 0.5px;
     }
 
-    .sub,
     .stats {
         display: none;
     }
@@ -567,12 +630,16 @@ body::before {
 
     .hints {
         position: static;
-        justfy-content: center;
+        justify-content: center;
         padding: 0 24px 30px;
     }
 
     .hints p:first-child {
         display: none;
+    }
+
+    .project-select {
+        grid-template-columns: 1fr;
     }
 }
 
