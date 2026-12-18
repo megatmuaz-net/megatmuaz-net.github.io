@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Megat Muaz Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE personal site, confident and friendly, dark like the reference
+   IDEA a live network map: Muaz is the core router, every project is a node he linked up
+   PICTURE wide animated topology with packets travelling between nodes
+   COLOUR #121212 ground, #ededed ink, link blue #4da3ff, "link up" green #3ddc97
+   TYPE Space Grotesk display + Inter text
+   LAYOUT laptop: title across the top, map as a full-width band, stats under; phone: stacked, map shorter */
+:root{color-scheme:dark;--bg:#121212;--panel:#1b1b1b;--line:#2c2c2c;--ink:#ededed;--mute:#a3a3a3;--blue:#4da3ff;--green:#3ddc97}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding-block:clamp(56px,8vw,112px)}
+.mute{color:var(--mute)}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(18,18,18,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.on{border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.logo{font:700 18px "Space Grotesk",sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(61,220,151,.6);animation:ping 2.2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(61,220,151,0)}100%{box-shadow:0 0 0 0 rgba(61,220,151,0)}}
+.links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--mute);font-size:15px;padding:10px 0;position:relative}
+.links a:hover,.links a.act{color:var(--ink)}
+.links a::after{content:"";position:absolute;left:0;bottom:4px;height:1px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .35s}
+.links a:hover::after,.links a.act::after{transform:scaleX(1);transform-origin:left}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:#121212;font-weight:600;text-decoration:none;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-2px);background:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+/* hero */
+.hero{padding-top:clamp(40px,7vw,88px)}
+.status{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--mute)}
+.hero h1{font-size:clamp(40px,5.6vw,76px);margin:22px 0 20px;max-width:14ch;text-wrap:balance}
+.top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top}
+.hero h1 .w>span{display:inline-block;animation:rise .9s cubic-bezier(.2,.7,.1,1) both}
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+.lead{font-size:clamp(17px,1.6vw,20px);max-width:60ch;color:var(--mute);margin:0 0 28px}
+.lead b{color:var(--ink);font-weight:500}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.fade{animation:fade 1s .5s both}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.fig{position:relative;height:clamp(380px,40vw,520px);border:1px solid var(--line);border-radius:20px;background:radial-gradient(ellipse at 50% 45%,#1d2533 0%,#151515 60%);overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{font:500 13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:#141414;stroke-width:4px}
+.cap{display:block;margin-top:10px;font-size:13px;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:clamp(32px,4vw,48px)}
+.stats div{background:var(--bg);padding:22px 20px}
+.stats b{display:block;font:600 clamp(30px,4vw,44px)/1 "Space Grotesk",sans-serif;margin-bottom:8px;white-space:nowrap}
+.stats span{font-size:14px;color:var(--mute)}
+/* marquee */
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:20px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;gap:44px;width:max-content;animation:slide 38s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.track span{font:500 clamp(20px,2.4vw,28px) "Space Grotesk",sans-serif;color:var(--mute);white-space:nowrap;display:flex;align-items:center;gap:44px}
+.track span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue)}
+@keyframes slide{to{transform:translateX(-50%)}}
+/* sections */
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:end;margin-bottom:44px}
+.head h2{font-size:clamp(32px,4.6vw,52px)}
+.head p{margin:0;color:var(--mute);max-width:56ch}
+.reveal{transition:transform .9s cubic-bezier(.2,.7,.1,1),opacity .9s}
+.js .reveal:not(.in){transform:translateY(28px);opacity:.35}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.about p{font-size:clamp(18px,1.9vw,22px);line-height:1.5;margin:0 0 18px}
+.about p.mute{font-size:17px}
+.edu{display:grid;gap:14px;align-content:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;transition:border-color .3s,transform .3s}
+.card:hover{border-color:#444}
+.card h3{font-size:20px;margin-bottom:6px}
+.row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.when{color:var(--mute);font-size:14px;white-space:nowrap}
+/* timeline */
+.tl{position:relative;display:grid;gap:18px;padding-left:34px}
+.tl::before{content:"";position:absolute;left:8px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--blue),var(--line))}
+.tl .card::before{content:"";position:absolute;left:-32px;top:28px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--blue)}
+.tl .card{position:relative}
+.tl ul{margin:12px 0 0;padding-left:18px;color:var(--mute)}
+.tl li{margin-bottom:6px}
+.tl li::marker{color:var(--blue)}
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.proj{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px;padding:26px}
+.proj::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--x,50%) var(--y,0%),rgba(77,163,255,.14),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.proj:hover::before{opacity:1}
+.proj:hover{transform:translateY(-4px)}
+.proj .n{font:500 14px "Space Grotesk",sans-serif;color:var(--blue)}
+.proj h3{font-size:clamp(22px,2.4vw,28px)}
+.proj p{margin:0;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.chips span{font-size:13px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:var(--mute);white-space:nowrap}
+.proj a.go{font-size:15px;color:var(--blue);text-decoration:none;font-weight:500}
+.proj a.go:hover{text-decoration:underline}
+/* skills + creds */
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.split ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;color:var(--mute)}
+.split li{display:flex;gap:10px}
+.split li::before{content:"";flex:none;width:6px;height:6px;margin-top:10px;border-radius:50%;background:var(--green)}
+/* contact */
+.contact{text-align:left}
+.contact h2{font-size:clamp(40px,7vw,88px);max-width:12ch;margin-bottom:24px}
+.mail{display:inline-block;font:600 clamp(22px,3.4vw,40px) "Space Grotesk",sans-serif;text-decoration:none;border-bottom:2px solid var(--blue);overflow-wrap:anywhere;margin-bottom:28px}
+.mail:hover{color:var(--blue)}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+footer a{color:var(--mute);margin-left:16px}
+#glow{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,rgba(77,163,255,.09),transparent 65%);pointer-events:none;z-index:0;opacity:0;transition:opacity .4s}
+main,nav,footer{position:relative;z-index:1}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.fig{height:380px}.head,.about{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.split,.grid{grid-template-columns:minmax(0,1fr)}.links{gap:14px;width:100%;margin-left:0;order:3}nav .btn{margin-left:auto}.fig{height:360px}.tl{padding-left:26px}.tl .card::before{left:-25px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal:not(.in){transform:none;opacity:1}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="glow"></div>
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#top"><span class="dot"></span>Megat Muaz</a>
+  <div class="links">
+    <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a>
+  </div>
+  <a class="btn" href="#contact">Let's talk</a>
+</div></nav>
+
+<main id="top">
+<section class="wrap hero">
+  <div class="top"><div>
+  <span class="status fade" style="animation-delay:.1s"><span class="dot"></span>Open to work from March 2027</span>
+  <h1 id="title">I build the apps and run the networks they live on.</h1>
+  <p class="lead fade">Hi, I'm Muaz. I studied Computer Networks at UiTM as a PETRONAS scholar, and during industrial training I ended up building <b>three apps a whole company now runs on</b>, plus the hosting, DNS and CRM plumbing behind them. Routers, servers or React code, I like work that ships.</p>
+  <div class="cta fade" style="animation-delay:.65s">
+    <a class="btn" href="#projects">See my work</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/megatmuaz">LinkedIn</a>
+    <a class="btn ghost" href="https://github.com/jomupan">GitHub</a>
+  </div>
+  </div>
+  <div class="fade" style="animation-delay:.8s"><div class="fig" aria-label="Network map of Muaz's projects"><svg id="net" role="img"></svg></div><span class="cap">Live map of what I've built. Hover a node to follow its traffic.</span></div>
+  </div>
+  <div class="stats">
+    <div><b data-n="3.75" data-d="2">3.75</b><span>CGPA, Computer Networks</span></div>
+    <div><b data-n="6">6</b><span>Dean's List semesters in a row</span></div>
+    <div><b data-n="50" data-s="+">50+</b><span>staff using apps I built</span></div>
+    <div><b data-n="3">3</b><span>certifications (CCNA, IoT, S|CE)</span></div>
+  </div>
+</section>
+
+<div class="marquee band" style="padding-block:20px;margin-top:clamp(56px,8vw,100px)" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section class="wrap band" id="about">
+  <div class="about">
+    <div class="reveal">
+      <p>I started out configuring VLANs in Packet Tracer and chasing flags in CTFs. Then industrial training threw me into a property company that needed tools fast, so I learned to build them.</p>
+      <p class="mute">Now I'm comfortable on both sides: I can design a network, read logs in Splunk, and also ship a secure web app on Vercel with proper roles and rules. I'm open to software, DevOps, network or security roles, anywhere I can keep building things people actually use.</p>
+    </div>
+    <div class="edu reveal">
+      <div class="card"><div class="row"><h3>Universiti Teknologi MARA, Shah Alam</h3><span class="when">2023 - 2027</span></div>
+        <div class="mute">BSc (Hons.) Computer Science, Computer Networks. CGPA 3.75. PETRONAS Powering Knowledge Scholar.</div></div>
+      <div class="card"><div class="row"><h3>Kolej Matrikulasi Melaka</h3><span class="when">2022 - 2023</span></div>
+        <div class="mute">Physical Science. CGPA 3.62.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap band" id="experience" style="padding-top:0">
+  <div class="head reveal"><h2>Where I've worked</h2><p>Real users, real deadlines. This is where most of my learning happened.</p></div>
+  <div class="tl">
+    <div class="card reveal">
+      <div class="row"><h3>Industrial Trainee, IT Department, YES Empire Sdn Bhd</h3><span class="when">Sept 2026 - Present</span></div>
+      <ul>
+        <li>Built and launched the company's own apps, DIPRO, YES HR and SHARP Life, now used by its staff and inspection team.</li>
+        <li>Ran the GoHighLevel CRM setup: landing pages, lead forms, funnels, automated workflows, email nurture sequences, booking flows and pipelines with lead scoring, with the LPPSA and DSR calculators and DIPRO feeding leads straight in.</li>
+        <li>Handled the technical side: webhooks, domain DNS (CNAME, A, MX, TXT), Stripe and PayPal payment gateways, and dashboards tracking lead conversion and pipeline speed.</li>
+      </ul>
+    </div>
+    <div class="card reveal">
+      <div class="row"><h3>Part-Time Sales Assistant, Eastana Exclusive</h3><span class="when">March 2025</span></div>
+      <ul><li>Helped customers through a packed Absolut Bazaar 2025 and kept things moving at peak hours.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap band" id="projects" style="padding-top:0">
+  <div class="head reveal"><h2>Things I've built</h2><p>From live company apps to my final year project. Each one taught me something I couldn't get from a lecture.</p></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="wrap band" id="skills" style="padding-top:0">
+  <div class="head reveal"><h2>What I bring</h2><p>Networks, security, software and the cloud bits that keep it all running.</p></div>
+  <div class="split">
+    <div class="card reveal"><h3>Networking and security</h3><ul><li>TCP/IP, VLANs, routing and switching</li><li>Cisco Packet Tracer, GNS3, Mininet, Ekahau</li><li>Wireshark, Kali Linux, Splunk, Windows Server</li></ul></div>
+    <div class="card reveal"><h3>Software and web</h3><ul><li>Python (Netmiko, Paramiko), JavaScript, TypeScript</li><li>React, Node.js (Express), PostgreSQL</li><li>C++, Java, Google Apps Script</li></ul></div>
+    <div class="card reveal"><h3>Cloud and DevOps</h3><ul><li>Vercel, Firebase, serverless functions, cron jobs</li><li>Domain DNS, webhooks, PWAs</li><li>Git and GitHub, Linux (Ubuntu)</li></ul></div>
+    <div class="card reveal"><h3>Certs and moments</h3><ul><li>Cisco CCNA (ITN, SRWE), Intro to IoT</li><li>EC-Council SOC Essentials (S|CE)</li><li>UMCS 2026 CTF, PESP ELEVATE at PETRONAS Leadership Centre</li></ul></div>
+  </div>
+</section>
+
+<section class="wrap band contact" id="contact" style="padding-top:0">
+  <h2 class="reveal">Got something to build or run? Let's talk.</h2>
+  <a class="mail reveal" href="mailto:megatmuaz04@gmail.com">megatmuaz04@gmail.com</a>
+  <p class="mute reveal" style="margin:0">019-2640683 &nbsp;·&nbsp; Semenyih, Selangor &nbsp;·&nbsp; Malay, English, basic Mandarin</p>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Megat Muaz bin Megat Muhammad Munir</span><span><a href="https://www.linkedin.com/in/megatmuaz">LinkedIn</a><a href="https://github.com/jomupan">GitHub</a><a href="https://www.dipro.com.my">DIPRO</a></span></div></footer>
+
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.classList.add('js');
+
+/* data */
+const projects = [
+  {t:'DIPRO Inspection System', when:'YES Empire, Oct 2026 - Present', link:'https://www.dipro.com.my', d:'A property defect inspection app the company’s inspectors use on site: snap photos, pin defects on floor plans and walk away with a PDF report. Now being set up for multiple companies.', s:['React','Firebase','Vercel','GoHighLevel API']},
+  {t:'YES HR System', when:'YES Empire, Oct 2026 - Present', d:'A phone-installable HR app for about 50 staff, with selfie and GPS clock-in, leave, payslips and push reminders. Passwords are hashed, reset links expire, and selfies delete themselves after 24 hours.', s:['React','TypeScript','Node.js','PostgreSQL']},
+  {t:'SHARP Life', when:'YES Empire, Nov 2026 - Present', d:'An installable app that helps 50 staff stay on top of daily routines, projects and tasks, with List, Board and Calendar views and a live manager dashboard. Four access levels are locked down in Firestore rules, and push reminders batch each person\u2019s day so it stays on the free plan.', s:['React','TypeScript','Firebase','Web Push','PWA']},
+  {t:'Tayangan Amal Seat Booking', when:'NGO YES, Dec 2026', d:'A QR seat booking system for a charity movie screening at Hextar Hall 3. Guests reserve from their phone, each seat locks the moment it is taken, and every booker gets a confirmation with their seat number.', s:['Google Apps Script','JavaScript','Google Sheets','Gmail API']},
+  {t:'Time-Based Network Automation', when:'Final Year Project', d:'A Python system that talks to network devices over SSH and switches them on a schedule, so the network only uses power when it needs to. Tested on Mininet and VirtualBox.', s:['Python','Netmiko','Paramiko','Mininet']},
+  {t:'Enterprise Wireless Redesign', when:'Coursework', d:'Redesigned a multi-floor WLAN with Ekahau AI Pro: found the coverage gaps and interference, then reworked AP placement and channels for better signal.', s:['Ekahau AI Pro','WLAN','RF planning']},
+  {t:'IoT Smart Shopping Cart', when:'Coursework', d:'A trolley that follows the shopper, reads prices with an RFID tap, logs every item to a database and lets you pay right at the cart.', s:['Arduino','RFID','Ultrasonic sensor']},
+];
+const skills = ['Cisco','Routing & Switching','VLANs','Python','Netmiko','Splunk','Kali Linux','Wireshark','React','TypeScript','Firebase','Node.js','PostgreSQL','Vercel','GoHighLevel','Google Apps Script','Git','Linux','DNS','Mininet'];
+const nodes = [
+  {l:'DIPRO',a:-135},{l:'YES HR',a:-90},{l:'SHARP Life',a:-45},{l:'CRM leads',a:0},{l:'SOC lab',a:45},{l:'Tayangan Amal',a:90},{l:'WLAN',a:135},{l:'FYP automation',a:180}
+];
+
+/* render lists */
+const grid = document.getElementById('grid');
+grid.innerHTML = projects.map((p,i)=>`<article class="card proj reveal"><div class="row"><span class="n">${String(i+1).padStart(2,'0')}</span><span class="when">${p.when}</span></div><h3>${p.t}</h3><p>${p.d}</p>${p.link?`<a class="go" href="${p.link}">Visit ${p.link.replace('https://','')} ↗</a>`:''}<div class="chips">${p.s.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
+document.getElementById('track').innerHTML = [...skills,...skills].map(s=>`<span>${s}</span>`).join('');
+
+/* headline word reveal */
+const h = document.getElementById('title');
+h.innerHTML = h.textContent.split(' ').map((w,i)=>`<span class="w"><span style="animation-delay:${.15+i*.07}s">${w}</span></span>`).join(' ');
+
+/* scroll reveal */
+const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* nav state */
+const nav = document.getElementById('nav');
+const secs = [...document.querySelectorAll('main section[id]')];
+const navLinks = [...document.querySelectorAll('.links a')];
+const onScroll = ()=>{
+  nav.classList.toggle('on', scrollY>10);
+  let cur=''; for(const s of secs){ if(s.getBoundingClientRect().top < 160) cur=s.id; }
+  navLinks.forEach(a=>a.classList.toggle('act', a.getAttribute('href')==='#'+cur));
+};
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+/* count up */
+if(!reduce) document.querySelectorAll('[data-n]').forEach(el=>{
+  const n=+el.dataset.n, d=+(el.dataset.d||0), suf=el.dataset.s||''; const t0=performance.now()+600;
+  const step=t=>{const k=Math.min(1,Math.max(0,(t-t0)/1400)); const e=1-(1-k)**3; el.textContent=(n*e).toFixed(d)+suf; if(k<1) requestAnimationFrame(step)};
+  el.textContent=(0).toFixed(d)+suf; requestAnimationFrame(step);
+});
+
+/* card spotlight + cursor glow */
+grid.addEventListener('pointermove', e=>{const c=e.target.closest('.proj'); if(!c) return; const r=c.getBoundingClientRect(); c.style.setProperty('--x',(e.clientX-r.left)+'px'); c.style.setProperty('--y',(e.clientY-r.top)+'px');});
+const glow = document.getElementById('glow');
+if(matchMedia('(pointer:fine)').matches && !reduce){
+  addEventListener('pointermove', e=>{glow.style.opacity=1; glow.style.transform=`translate(${e.clientX}px,${e.clientY}px)`}, {passive:true});
+}
+
+/* network map */
+const svg = document.getElementById('net');
+const NS = 'http://www.w3.org/2000/svg';
+let pos = [], center = {x:0,y:0}, packets = [], hover = -1;
+const draw = ()=>{
+  const W = svg.clientWidth, H = svg.clientHeight; if(!W) return;
+  const narrow = W < 560;
+  center = {x:W/2, y:H/2};
+  const rx = Math.min(W*(narrow?0.34:0.37), 440), ry = H*(narrow?0.36:0.36);
+  pos = nodes.map(n=>{const a=n.a*Math.PI/180; return {x:center.x+Math.cos(a)*rx, y:center.y+Math.sin(a)*ry, l:n.l}});
+  let g = '<g id="links">';
+  pos.forEach((p,i)=>{ g += `<line data-i="${i}" x1="${center.x}" y1="${center.y}" x2="${p.x}" y2="${p.y}" stroke="#34404f" stroke-width="1.5"/>`; });
+  pos.forEach((p,i)=>{ const q=pos[(i+1)%pos.length]; g += `<line x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" stroke="#262b33" stroke-width="1" stroke-dasharray="3 6"/>`; });
+  g += '</g><g id="pk"></g>';
+  pos.forEach((p,i)=>{
+    const below = p.y > center.y; const ty = below ? p.y+30 : p.y-22;
+    g += `<g class="node" data-i="${i}" style="cursor:pointer"><circle cx="${p.x}" cy="${p.y}" r="22" fill="transparent"/><circle cx="${p.x}" cy="${p.y}" r="9" fill="#121212" stroke="#4da3ff" stroke-width="2"/><circle cx="${p.x}" cy="${p.y}" r="3.5" fill="#3ddc97"/><text x="${p.x}" y="${ty}" text-anchor="middle" font-size="${narrow?12:13}">${p.l}</text></g>`;
+  });
+  g += `<g><circle cx="${center.x}" cy="${center.y}" r="${narrow?30:38}" fill="#1b2230" stroke="#4da3ff" stroke-width="2"/><circle cx="${center.x}" cy="${center.y}" r="${narrow?44:56}" fill="none" stroke="#4da3ff" stroke-opacity=".18"/><text x="${center.x}" y="${center.y+5}" text-anchor="middle" style="font:600 ${narrow?13:15}px 'Space Grotesk',sans-serif">Muaz</text></g>`;
+  svg.innerHTML = g;
+  svg.querySelectorAll('.node').forEach(n=>{
+    n.addEventListener('pointerenter',()=>{hover=+n.dataset.i; light()});
+    n.addEventListener('pointerleave',()=>{hover=-1; light()});
+  });
+  if(reduce){ pos.forEach((p,i)=>{ const c=document.createElementNS(NS,'circle'); const k=.5; c.setAttribute('cx',center.x+(p.x-center.x)*k); c.setAttribute('cy',center.y+(p.y-center.y)*k); c.setAttribute('r',3); c.setAttribute('fill','#4da3ff'); svg.querySelector('#pk').appendChild(c); }); }
+};
+const light = ()=>svg.querySelectorAll('#links line[data-i]').forEach(l=>{const on=+l.dataset.i===hover; l.setAttribute('stroke',on?'#4da3ff':'#34404f'); l.setAttribute('stroke-width',on?2.5:1.5)});
+const ro = new ResizeObserver(draw); ro.observe(svg);
+
+if(!reduce){
+  const spawn = ()=>{ if(pos.length) packets.push({i:Math.floor(Math.random()*pos.length), t:0, out:Math.random()<.5, v:.006+Math.random()*.006}); };
+  setInterval(spawn, 420);
+  const tick = ()=>{
+    const layer = svg.querySelector('#pk');
+    if(layer){
+      packets = packets.filter(p=>p.t<=1);
+      let html='';
+      for(const p of packets){
+        if(hover>-1 && p.i!==hover && Math.random()<.02) p.i=hover;
+        p.t+=p.v; const k=p.out?p.t:1-p.t; const n=pos[p.i]; if(!n) continue;
+        const x=center.x+(n.x-center.x)*k, y=center.y+(n.y-center.y)*k;
+        html+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="${p.out?'#4da3ff':'#3ddc97'}"/>`;
+      }
+      layer.innerHTML=html;
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+}
+</script>
+</body>
+</html>
